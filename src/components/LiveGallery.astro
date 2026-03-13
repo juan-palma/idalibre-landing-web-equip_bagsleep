@@ -1,0 +1,247 @@
+---
+import sitesData from '../data/sites.json';
+
+interface Site {
+  id: number;
+  url: string;
+  title: string;
+  description: string;
+  image: string;
+}
+
+const sites: Site[] = sitesData;
+---
+
+<section id="gallery" class="relative w-full bg-void-black py-16 md:py-24">
+  <div class="px-8 md:px-12 mb-12">
+    <p class="font-mono-custom text-xs text-neon-soft/60 uppercase tracking-wider mb-2">
+      NUESTRO TRABAJO
+    </p>
+    <h2 class="font-display text-3xl md:text-5xl text-white">
+      PROYECTOS QUE HABLAN POR SÍ SOLOS
+    </h2>
+  </div>
+
+  <div class="sites-grid px-4 md:px-12">
+    {sites.map((site, index) => (
+      <a 
+        href={site.url} 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="site-card group"
+        style={`--delay: ${index * 0.1}s`}
+      >
+        <div class="site-card-inner">
+          {site.image ? (
+            <img 
+              src={site.image} 
+              alt={site.title}
+              class="site-image"
+              loading="lazy"
+            />
+          ) : (
+            <div class="site-placeholder">
+              <svg class="w-12 h-12 text-white/20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+              </svg>
+            </div>
+          )}
+          
+          <div class="site-overlay">
+            <div class="site-content">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="site-url">{new URL(site.url).hostname}</span>
+                <svg class="w-4 h-4 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </div>
+              <h3 class="site-title">{site.title}</h3>
+              <p class="site-description">{site.description}</p>
+            </div>
+            
+            <div class="site-cta">
+              <span>Visitar sitio</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="mt-16 text-center">
+    <a
+      href="https://cliente.work"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-neon-cyan/50 text-neon-cyan rounded-full font-display text-sm uppercase tracking-wider hover:bg-neon-cyan/10 hover:border-neon-cyan transition-all duration-300"
+    >
+      <span>Ver más proyectos</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .sites-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .sites-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sites-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .site-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 4/3;
+    border-radius: 1rem;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+    animation-delay: var(--delay);
+  }
+
+  .site-card:nth-child(1) { --delay: 0s; }
+  .site-card:nth-child(2) { --delay: 0.1s; }
+  .site-card:nth-child(3) { --delay: 0.2s; }
+  .site-card:nth-child(4) { --delay: 0.3s; }
+  .site-card:nth-child(5) { --delay: 0.4s; }
+  .site-card:nth-child(6) { --delay: 0.5s; }
+  .site-card:nth-child(7) { --delay: 0.6s; }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .site-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+  }
+
+  .site-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .site-card:hover .site-image {
+    transform: scale(1.1);
+  }
+
+  .site-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+  }
+
+  .site-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .site-card:hover .site-overlay {
+    opacity: 1;
+  }
+
+  .site-url {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: #00d4ff;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .site-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    margin: 0.25rem 0;
+  }
+
+  .site-description {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.7);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .site-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #00d4ff;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+  }
+
+  .site-card:hover .site-cta {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const siteCards = document.querySelectorAll('.site-card');
+
+  siteCards.forEach((card, index) => {
+    gsap.fromTo(card,
+      { opacity: 0, y: 50 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        delay: index * 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        }
+      }
+    );
+  });
+</script>

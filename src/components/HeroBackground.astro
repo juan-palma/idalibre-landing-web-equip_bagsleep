@@ -1,0 +1,64 @@
+---
+interface Props {
+  backgroundImage?: string;
+  fogImage?: string;
+  personImage?: string;
+}
+
+const { 
+  backgroundImage = '/montana-bolsa-dormir-fondo.webp',
+  fogImage = '/montana-bolsa-dormir-neblina.webp',
+  personImage = '/montana-bolsa-dormir-persona.webp'
+} = Astro.props;
+---
+
+<div class="hero-parallax absolute inset-0 overflow-hidden" data-fog-speed="0.8" data-person-speed="1.2">
+  <div 
+    class="parallax-layer absolute inset-0 bg-cover bg-center parallax-fondo"
+    style={`background-image: url(${backgroundImage})`}
+    data-speed="1"
+  ></div>
+  
+  <div 
+    class="parallax-layer absolute inset-0 bg-cover bg-center parallax-neblina"
+    style={`background-image: url(${fogImage})`}
+    data-speed="1.6"
+  ></div>
+  
+  <div 
+    class="parallax-layer absolute inset-0 bg-cover parallax-persona"
+    style={`background-image: url(${personImage}); background-position: 30% center;`}
+    data-speed="0.5"
+  ></div>
+  
+  <!--<div class="absolute inset-0 video-overlay"></div>-->
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-void-black/30 to-void-black"></div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const parallaxContainer = document.querySelector('.hero-parallax');
+  
+  if (parallaxContainer) {
+    const layers = parallaxContainer.querySelectorAll('.parallax-layer');
+    
+    layers.forEach((layer) => {
+      const speed = parseFloat(layer.getAttribute('data-speed') || '1');
+      
+      gsap.to(layer, {
+        y: () => window.innerHeight * (1 - speed) * 0.3,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-section',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        }
+      });
+    });
+  }
+</script>

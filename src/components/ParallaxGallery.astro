@@ -1,0 +1,166 @@
+---
+import { parallaxGalleryConfig } from '../config';
+---
+
+<section id="gallery" class="relative w-full bg-void-black">
+  <div class="relative py-16 overflow-hidden">
+    <div class="px-8 md:px-12 mb-8">
+      <p class="font-mono-custom text-xs text-neon-soft/60 uppercase tracking-wider mb-2">
+        {parallaxGalleryConfig.sectionLabel}
+      </p>
+      <h2 class="font-display text-3xl md:text-5xl text-white">
+        {parallaxGalleryConfig.sectionTitle}
+      </h2>
+    </div>
+
+    <div id="parallax-top" class="flex gap-4 mb-4 will-change-transform">
+      {parallaxGalleryConfig.parallaxImagesTop.map((image) => (
+        <div class="relative flex-shrink-0 w-[300px] md:w-[400px] h-[180px] md:h-[250px] overflow-hidden rounded-lg image-hover-scale">
+          <img src={image.src} alt={image.alt} class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black/50 to-transparent"></div>
+        </div>
+      ))}
+    </div>
+
+    <div id="parallax-bottom" class="flex gap-4 will-change-transform" style="transform: translateX(-100px)">
+      {parallaxGalleryConfig.parallaxImagesBottom.map((image) => (
+        <div class="relative flex-shrink-0 w-[300px] md:w-[400px] h-[180px] md:h-[250px] overflow-hidden rounded-lg image-hover-scale">
+          <img src={image.src} alt={image.alt} class="w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black/50 to-transparent"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="relative py-6 bg-void-dark overflow-hidden border-y border-white/5">
+    <div class="animate-marquee flex whitespace-nowrap">
+      {[...Array(8)].map((_, i) => (
+        <span class="flex items-center gap-6 md:gap-8 text-xl md:text-2xl font-display text-white/20">
+          {parallaxGalleryConfig.marqueeTexts.map((text, j) => (
+            <span>{text}</span>
+          ))}
+          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div id="gallery-horizontal" class="gallery-section relative h-screen overflow-hidden">
+    <div class="absolute top-12 left-12 z-20">
+      <p class="font-mono-custom text-xs text-neon-soft/60 uppercase tracking-wider mb-2">
+        {parallaxGalleryConfig.galleryLabel}
+      </p>
+      <h2 class="font-display text-2xl md:text-4xl text-white">
+        {parallaxGalleryConfig.galleryTitle}
+      </h2>
+    </div>
+
+    <div id="gallery-track" class="flex items-center gap-6 md:gap-8 px-8 md:px-12 pt-24 h-full will-change-transform">
+      {parallaxGalleryConfig.galleryImages.map((image, index) => (
+        <div
+          class="relative flex-shrink-0 group cursor-pointer"
+          style={`margin-top: ${index % 2 === 0 ? '0' : '40px'}`}
+        >
+          <div class="relative w-[320px] md:w-[450px] h-[220px] md:h-[300px] overflow-hidden rounded-xl">
+            <img
+              src={image.src}
+              alt={image.title}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-void-black/80 via-transparent to-transparent"></div>
+
+            <div class="absolute bottom-4 left-4 md:bottom-6 md:left-6">
+              <p class="font-mono-custom text-xs text-neon-soft/80 mb-1">
+                {image.date}
+              </p>
+              <h3 class="font-display text-xl md:text-2xl text-white">
+                {image.title}
+              </h3>
+            </div>
+
+            <div class="absolute inset-0 bg-neon-cyan/0 group-hover:bg-neon-cyan/10 transition-colors duration-300"></div>
+          </div>
+
+          <div class="absolute -top-6 -left-2 font-mono-custom text-5xl md:text-7xl text-white/05 font-bold">
+            {String(index + 1).padStart(2, '0')}
+          </div>
+        </div>
+      ))}
+
+      <div class="flex-shrink-0 flex flex-col items-center justify-center w-[250px] md:w-[300px] h-[220px] md:h-[300px]">
+        <a
+          href="#tour"
+          class="group flex flex-col items-center gap-4 text-white hover:text-neon-cyan transition-colors"
+        >
+          <div class="w-16 md:w-20 h-16 md:h-20 rounded-full border border-white/20 group-hover:border-neon-cyan flex items-center justify-center transition-colors">
+            <svg class="w-6 md:w-8 h-6 md:h-8 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+          <span class="font-display text-sm md:text-lg uppercase tracking-wider text-center">
+            {parallaxGalleryConfig.endCtaText}
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-8 right-8 h-px bg-white/10">
+      <div id="gallery-progress" class="h-full bg-neon-cyan/50 w-0"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initParallaxGallery() {
+    const parallaxTop = document.getElementById('parallax-top');
+    const parallaxBottom = document.getElementById('parallax-bottom');
+    const gallerySection = document.getElementById('gallery-horizontal');
+    const galleryTrack = document.getElementById('gallery-track');
+    const galleryProgress = document.getElementById('gallery-progress');
+
+    if (!parallaxTop || !parallaxBottom || !gallerySection || !galleryTrack || !galleryProgress) {
+      console.warn('ParallaxGallery: elementos no encontrados');
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: parallaxTop,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 1,
+        onUpdate: (self) => {
+          const progress = self.progress;
+          gsap.set(parallaxTop, { x: -progress * 300 });
+          gsap.set(parallaxBottom, { x: progress * 300 - 150 });
+        },
+      });
+
+      const trackWidth = galleryTrack.scrollWidth;
+      const viewportWidth = window.innerWidth;
+      const scrollDistance = trackWidth - viewportWidth;
+
+      ScrollTrigger.create({
+        trigger: gallerySection,
+        start: 'top top',
+        end: () => `+=${scrollDistance}`,
+        pin: true,
+        scrub: 1,
+        onUpdate: (self) => {
+          const x = -self.progress * scrollDistance;
+          gsap.set(galleryTrack, { x });
+          gsap.set(galleryProgress, { width: `${self.progress * 100}%` });
+        },
+      });
+    });
+
+    ScrollTrigger.refresh();
+  }
+
+  initParallaxGallery();
+</script>

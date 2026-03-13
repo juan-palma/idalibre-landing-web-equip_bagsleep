@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "url": "https://therocket.cliente.work/",
+    "title": "The Rocket TV",
+    "description": "Todo el universo del entretenimiento en un solo lugar y a un único precio. Películas, series, TV abierta, documentales y más.",
+    "image": "https://therocket.cliente.work/assets/public/img/facebook_web_img_article.jpg"
+  },
+  {
+    "id": 2,
+    "url": "https://obscuroplacer.com/",
+    "title": "Obscuro Placer",
+    "description": "Agencia fotográfica con +26 años de experiencia en fotografía erótica, sensualidad, boudoir y glamour.",
+    "image": "https://obscuroplacer.com/wp-content/uploads/2020/11/Martha-278.jpg"
+  },
+  {
+    "id": 3,
+    "url": "https://yariel.site/",
+    "title": "Yariel y los Verdaderos Dioses",
+    "description": "Historia de fantasía épica. El temido emperador de Isis enfrentan adversidades en el reino de Ástafor.",
+    "image": "https://yariel.site/wp-content/uploads/2023/07/Captura-de-pantalla-2023-07-27-a-las-4.44.40-p.m-1024x612.png"
+  },
+  {
+    "id": 4,
+    "url": "https://sca.cliente.work/",
+    "title": "SCA",
+    "description": "Especialistas en gestión ambiental empresarial. Cumplimiento normativo, trámites SEMARNAT, ISO y capacitación.",
+    "image": "https://scadser.com.mx/img/facebook_web_img_article.jpg"
+  },
+  {
+    "id": 5,
+    "url": "https://ventomaquia.com/",
+    "title": "Ventomaquia",
+    "description": "Hacerte ganar más dinero, destacarte de tu competencia y hacer que todos conocen tu negocio.",
+    "image": "https://ventomaquia.com/assets/img/facebook_web_img_article.jpg"
+  },
+  {
+    "id": 6,
+    "url": "https://canadaviajes.cliente.work/toronto",
+    "title": "Canadá Viajes",
+    "description": "Reserva paquetes turísticos a Toronto y Niagara. Vuelo incluido, hoteles y excursiones guiadas.",
+    "image": "https://canadaviajes.cliente.work/toronto/img/facebook_web_img_article.jpg"
+  },
+  {
+    "id": 7,
+    "url": "https://inmotion.cliente.work/servicios/articulo/activation",
+    "title": "InMotion",
+    "description": "Brand activation y eventos. Hacemos que las marcas destaquen con resultados medibles.",
+    "image": "https://inmotion.cliente.work/assets/public/img/facebook_web_img_article.jpg"
+  },
+  {
+    "id": 8,
+    "url": "https://juan-palma.idalibre.com/",
+    "title": "Juan Palma - Portfolio",
+    "description": "Quién es Juan Palma, este es mi porfolio (portafolio), podras conocer un poco de mi trabajo, mis capacidades, formación, hobbies y más.",
+    "image": "https://juan-palma.idalibre.com/assets/img/facebook_web_img_article.jpg"
+  }
+]

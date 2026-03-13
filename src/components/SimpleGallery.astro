@@ -1,0 +1,130 @@
+---
+import { parallaxGalleryConfig } from '../config';
+---
+
+<section id="gallery" class="relative w-full bg-void-black py-16 md:py-24">
+  <div class="px-8 md:px-12 mb-12">
+    <p class="font-mono-custom text-xs text-neon-soft/60 uppercase tracking-wider mb-2">
+      {parallaxGalleryConfig.sectionLabel}
+    </p>
+    <h2 class="font-display text-3xl md:text-5xl text-white">
+      {parallaxGalleryConfig.sectionTitle}
+    </h2>
+  </div>
+
+  <div class="gallery-masonry px-2 md:px-4">
+    {parallaxGalleryConfig.galleryImages.map((image, index) => (
+      <div class="gallery-item" style={`--delay: ${index * 0.1}s`}>
+        <div class="relative overflow-hidden rounded-xl group">
+          <img
+            src={image.src}
+            alt={image.title}
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-void-black/90 via-void-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          
+          <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+            <p class="font-mono-custom text-xs text-neon-cyan mb-1">
+              {image.date}
+            </p>
+            <h3 class="font-display text-lg md:text-xl text-white">
+              {image.title}
+            </h3>
+          </div>
+
+          <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-void-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-12 text-center">
+    <a
+      href="#tour"
+      class="inline-flex items-center gap-3 px-8 py-4 bg-transparent border border-neon-cyan/50 text-neon-cyan rounded-full font-display text-sm uppercase tracking-wider hover:bg-neon-cyan/10 hover:border-neon-cyan transition-all duration-300"
+    >
+      <span>{parallaxGalleryConfig.endCtaText}</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-masonry {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-masonry {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .gallery-item {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+    animation-delay: var(--delay);
+  }
+
+  .gallery-item:nth-child(1) { --delay: 0s; }
+  .gallery-item:nth-child(2) { --delay: 0.1s; }
+  .gallery-item:nth-child(3) { --delay: 0.2s; }
+  .gallery-item:nth-child(4) { --delay: 0.3s; }
+  .gallery-item:nth-child(5) { --delay: 0.4s; }
+  .gallery-item:nth-child(6) { --delay: 0.5s; }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .gallery-item:nth-child(1) { grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-row: span 2; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const galleryItems = document.querySelectorAll('.gallery-item');
+
+  galleryItems.forEach((item, index) => {
+    gsap.fromTo(item,
+      { opacity: 0, y: 50 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        delay: index * 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: item,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        }
+      }
+    );
+  });
+</script>

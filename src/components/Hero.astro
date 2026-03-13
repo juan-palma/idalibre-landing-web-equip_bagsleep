@@ -1,0 +1,110 @@
+---
+import { heroConfig } from '../config';
+import HeroBackground from './HeroBackground.astro';
+import MobileNav from './MobileNav.astro';
+
+if (!heroConfig.decodeText && !heroConfig.brandName && heroConfig.navItems.length === 0) {
+  return null;
+}
+---
+
+<section class="relative w-full h-screen overflow-hidden bg-void-black hero-section">
+  <HeroBackground 
+    backgroundImage="/montana-bolsa-dormir-fondo.webp"
+    fogImage="/montana-bolsa-dormir-neblina.webp"
+    personImage="/montana-bolsa-dormir-persona.webp"
+  />
+
+  <MobileNav />
+
+  <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 nav-pill rounded-full px-2 py-2 hero-nav hidden md:flex">
+    <div class="flex items-center gap-1">
+      {heroConfig.navItems.map((item) => (
+        <a
+          href={`#${item.sectionId}`}
+          class="flex items-center gap-2 px-4 py-2 text-xs font-mono-custom uppercase tracking-wider text-white/80 hover:text-white transition-colors rounded-full hover:bg-white/5"
+        >
+          {item.icon === 'disc' && <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg>}
+          {item.icon === 'play' && <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>}
+          {item.icon === 'calendar' && <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke-width="2"/></svg>}
+          {item.icon === 'music' && <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" stroke-width="2"/><circle cx="6" cy="18" r="3" stroke-width="2"/><circle cx="18" cy="16" r="3" stroke-width="2"/></svg>}
+          <span>{item.label}</span>
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <div class="relative z-10 flex flex-col items-center justify-start h-full pt-24 px-[calc(8vw)]">
+    <div class="absolute top-8 left-8">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-neon-cyan/20 flex items-center justify-center">
+          <svg class="w-4 h-4 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg>
+        </div>
+        <span class="font-display text-lg text-white">{heroConfig.brandName}</span>
+      </div>
+    </div>
+
+    <h1 class="decode-text text-[12vw] md:text-[10vw] lg:text-[8vw] font-bold text-white leading-none tracking-tighter mb-4 hero-title">
+      <span class="hero-decode-text text-glow-cyan transition-all duration-300">
+        {heroConfig.decodeText}
+      </span>
+    </h1>
+
+    <p class="font-mono-custom text-sm md:text-base text-neon-soft/70 uppercase tracking-[0.3em] mb-8 bg-[#000000]/70 rounded-xl p-3 hero-subtitle">
+      {heroConfig.subtitle}
+    </p>
+
+  </div>
+
+  <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-neon-cyan/30 to-transparent"></div>
+
+  <div class="absolute top-8 right-8 text-right hidden md:block">
+    <p class="font-mono-custom text-xs text-white/40 uppercase tracking-wider">{heroConfig.cornerLabel}</p>
+    <p class="font-mono-custom text-xs text-neon-soft/60">{heroConfig.cornerDetail}</p>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const TARGET_TEXT = "¿TE SIENTES ENGAÑADO?";
+  const CHARS = "<>/?!@#$%^&*()_+-=[]{}|;:,.abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  
+  const heroDecodeEl = document.querySelector('.hero-decode-text');
+  if (heroDecodeEl) {
+    let iteration = 0;
+    const maxIterations = TARGET_TEXT.length * 3;
+    
+    const interval = setInterval(() => {
+      const currentText = TARGET_TEXT.split('')
+        .map((char, index) => {
+          if (index < iteration / 3) {
+            return TARGET_TEXT[index];
+          }
+          return CHARS[Math.floor(Math.random() * CHARS.length)];
+        })
+        .join('');
+      
+      (heroDecodeEl as HTMLElement).textContent = currentText;
+      
+      iteration++;
+      
+      if (iteration >= maxIterations) {
+        clearInterval(interval);
+        (heroDecodeEl as HTMLElement).textContent = TARGET_TEXT;
+      }
+    }, 25);
+  }
+
+  const ctx = gsap.context(() => {
+    gsap.fromTo('.hero-nav', 
+      { y: -100, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.3 }
+    );
+
+    gsap.fromTo('.hero-subtitle',
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 1.5 }
+    );
+  });
+</script>
