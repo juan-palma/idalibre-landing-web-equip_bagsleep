@@ -1,4 +1,4 @@
-import { useRef, useEffect, Suspense, useMemo } from 'react';
+import { useRef, useEffect, Suspense, useMemo, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useTexture, Environment } from '@react-three/drei';
 import { gsap } from 'gsap';
@@ -20,11 +20,12 @@ interface AlbumCubeConfig {
 
 interface CubeProps {
   rotationProgress: React.MutableRefObject<number>;
+  isMobile: boolean;
 }
 
-const Octahedron = ({ rotationProgress }: CubeProps) => {
+const Octahedron = ({ rotationProgress, isMobile }: CubeProps) => {
   const groupRef = useRef<THREE.Group>(null);
-  const { viewport } = useThree();
+  const { viewport, size } = useThree();
 
   const textures = useTexture([
     '/cube-1.jpg', '/cube-2.jpg', '/cube-3.jpg', '/cube-4.jpg',
@@ -34,7 +35,9 @@ const Octahedron = ({ rotationProgress }: CubeProps) => {
   const topTexture = useTexture('/cube-9.jpg');
   const bottomTexture = useTexture('/cube-10.jpg');
 
-  const cubeSize = Math.min(viewport.width * 0.28, 2.2);
+  const cubeSize = isMobile 
+    ? Math.min(size.width * 0.35, 1.6) 
+    : Math.min(viewport.width * 0.28, 2.2);
   const initialAngleOffset = Math.PI / 8;
 
   useFrame(() => {
@@ -113,6 +116,7 @@ const albumCubeConfig: AlbumCubeConfig = {
 };
 
 export default function AlbumCube() {
+  const [isMobile, setIsMobile] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const albumTitleRef = useRef<HTMLHeadingElement>(null);
@@ -124,6 +128,13 @@ export default function AlbumCube() {
   const blurAmount = useRef(0);
   const letterSpacing = useRef(0);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const currentAlbum = useMemo(() => albumCubeConfig.albums[currentAlbumIndex.current], []);
 
@@ -197,7 +208,7 @@ export default function AlbumCube() {
     <section
       id="albums"
       ref={sectionRef}
-      className="relative w-full h-screen bg-void-black overflow-hidden"
+      className="relative w-full h-screen md:h-screen bg-void-black overflow-hidden"
       data-scroll-section="albums"
     >
       <div
@@ -208,14 +219,14 @@ export default function AlbumCube() {
           letterSpacing: '0px',
         }}
       >
-        <h2 className="font-display text-[18vw] text-white/5 uppercase whitespace-nowrap select-none">
+        <h2 className="font-display text-[18vw] md:text-[18vw] text-white/5 uppercase whitespace-nowrap select-none">
           ID.A libre
         </h2>
       </div>
 
       <div className="absolute inset-0 z-10">
         <Canvas
-          camera={{ position: [0, 0, 5.5], fov: 45 }}
+          camera={{ position: [0, 0, isMobile ? 4 : 5.5], fov: isMobile ? 50 : 45 }}
           gl={{ antialias: true, alpha: true }}
           dpr={[1, 2]}
         >
@@ -236,47 +247,47 @@ export default function AlbumCube() {
               color="#9DC4FF"
             />
             <pointLight position={[0, 0, 4]} intensity={0.6} color="#00D4FF" />
-            <Octahedron rotationProgress={rotationProgress} />
+            <Octahedron rotationProgress={rotationProgress} isMobile={isMobile} />
             <Environment preset="city" />
           </Suspense>
         </Canvas>
       </div>
 
-      <div className="absolute bottom-12 left-12 z-20">
+      <div className="absolute bottom-8 md:bottom-12 left-4 md:left-12 z-20">
         <p className="font-mono-custom text-xs text-neon-soft/60 uppercase tracking-wider mb-2">
           Album {String(currentAlbum.id).padStart(2, '0')} / {String(albumCubeConfig.albums.length).padStart(2, '0')}
         </p>
-        <h3 ref={albumTitleRef} className="font-display text-4xl md:text-6xl text-white mb-2 transition-all duration-300">
+        <h3 ref={albumTitleRef} className="font-display text-3xl md:text-6xl text-white mb-2 transition-all duration-300">
           {currentAlbum.title}
         </h3>
-        <p ref={albumSubtitleRef} className="font-mono-custom text-sm text-white/50">
+        <p ref={albumSubtitleRef} className="font-mono-custom text-xs md:text-sm text-white/50">
           {currentAlbum.subtitle}
         </p>
       </div>
 
-      <div ref={albumIndicatorRef} className="absolute right-12 top-1/2 -translate-y-1/2 z-20">
-        <div className="flex flex-col gap-3">
+      <div ref={albumIndicatorRef} className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 z-20">
+        <div className="flex flex-col gap-2 md:gap-3">
           {albumCubeConfig.albums.map((album, index) => (
             <div
               key={album.id}
               className={`album-indicator rounded-full transition-all duration-300 ${
                 index === 0
-                  ? 'bg-neon-cyan w-2 h-8'
-                  : 'bg-white/20 w-2 h-2'
+                  ? 'bg-neon-cyan w-1.5 md:w-2 h-6 md:h-8'
+                  : 'bg-white/20 w-1.5 md:w-2 h-1.5 md:h-2'
               }`}
             />
           ))}
         </div>
       </div>
 
-      <div className="absolute bottom-12 right-12 z-20" hidden md:block>
+      <div className="absolute bottom-8 md:bottom-12 right-4 md:right-12 z-20 hidden md:block">
         <p className="font-mono-custom text-xs text-white/40 uppercase tracking-wider">
           {albumCubeConfig.scrollHint}
         </p>
       </div>
 
-      <div className="absolute top-12 left-12 w-20 h-px bg-gradient-to-r from-neon-cyan/50 to-transparent" />
-      <div className="absolute top-12 left-12 w-px h-20 bg-gradient-to-b from-neon-cyan/50 to-transparent" />
+      <div className="absolute top-8 md:top-12 left-4 md:left-12 w-12 md:w-20 h-px bg-gradient-to-r from-neon-cyan/50 to-transparent" />
+      <div className="absolute top-8 md:top-12 left-4 md:left-12 w-px h-12 md:h-20 bg-gradient-to-b from-neon-cyan/50 to-transparent" />
     </section>
   );
 }
