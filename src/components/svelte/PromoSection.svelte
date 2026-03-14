@@ -144,9 +144,9 @@
             </h3>
 
             <p class="text-gray-400 text-lg leading-relaxed mb-6">
-              Agenda una sesión donde analizamos tu situación actual, tus objetivos 
+              Agenda una sesión donde despejas dudas y recibes una explicaion de como funciona la maquinaria de la web, empatamos tus objetivos 
               y te explicamos qué tecnología se adapta mejor a tus necesidades. 
-              <span class="text-white font-semibold"> Sin compromiso, sin costo.</span>
+              <span class="text-white font-semibold"> Sin compromiso y sin costo.</span>
             </p>
 
             <div class="flex items-center gap-2 text-neon-cyan">
@@ -177,12 +177,12 @@
             </div>
 
             <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">
-              De descuento en tu proyecto
+              Descuento para tu proyecto
             </h3>
 
             <p class="text-gray-400 text-lg leading-relaxed mb-6">
-              El descuento se obtiene al agendar tu consultoría gratuita para explicarte sobre tu proyecto, 
-              o al iniciar tu proyecto inmediato desde este sitio web. 
+              Obten el descuento al agendar tu consultoría gratuita, 
+              o al iniciar tu proyecto de inmediato contactandonos desde este sitio web.
               <span class="text-white font-semibold">15% de descuento</span> en el total de tu proyecto.
             </p>
 

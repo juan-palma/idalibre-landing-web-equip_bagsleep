@@ -226,7 +226,7 @@ export default function AlbumCube() {
 
       <div className="absolute inset-0 z-10">
         <Canvas
-          camera={{ position: [0, 0, isMobile ? 4 : 5.5], fov: isMobile ? 50 : 45 }}
+          camera={{ position: [0, 0, isMobile ? 5 : 5.5], fov: isMobile ? 50 : 45 }}
           gl={{ antialias: true, alpha: true }}
           dpr={[1, 2]}
         >

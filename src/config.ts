@@ -221,6 +221,7 @@ export interface FooterConfig {
   emailLabel: string;
   email: string;
   phoneLabel: string;
+  phoneLink: string;
   phone: string;
   addressLabel: string;
   address: string;
@@ -239,7 +240,7 @@ export const footerConfig: FooterConfig = {
   portraitImage: "/footer-portrait.jpg",
   portraitAlt: "ID.A libre - Desarrollo Web con Conciencia",
   heroTitle: "DESARROLLO CON CONCIENCIA",
-  heroSubtitle: "Porque un sitio web no es solo código, es tu puerta al mundo digital",
+  heroSubtitle: "Porque un sitio web no es solo código, es tu herramienta en el mundo digital",
   artistLabel: "AGENCIA",
   artistName: "ID.A libre",
   artistSubtitle: "Desarrollo Web Funcional",
@@ -251,6 +252,7 @@ export const footerConfig: FooterConfig = {
   emailLabel: "Email",
   email: "hola@idalibre.com",
   phoneLabel: "WhatsApp",
+  phoneLink: "https://wa.me/+5215576061165?text=Hola%20quiero%20la%20asesoria%20gratuita",
   phone: "+52 1 (55) 7606 1165",
   addressLabel: "Ubicación",
   address: "México / Remoto Worldwide",
